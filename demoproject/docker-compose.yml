@@ -1,4 +1,26 @@
 services:
+  api:
+    build: .
+    environment:
+      APP_PROFILE: ${APP_PROFILE:-dev}
+      SERVER_PORT: "8080"
+      SPRING_DATASOURCE_URL: jdbc:mariadb://mariadb:3306/${MARIADB_DATABASE:-carpool}
+      SPRING_DATASOURCE_USERNAME: ${MARIADB_USER:-carpool}
+      SPRING_DATASOURCE_PASSWORD: ${MARIADB_PASSWORD:?Set MARIADB_PASSWORD in .env}
+      KEYCLOAK_PORT: ${KEYCLOAK_PORT:-8087}
+      KEYCLOAK_BACKCHANNEL_URL: http://keycloak:8080/realms/carpool-dev
+      MAIL_HOST: mailpit
+      MAIL_PORT: "1025"
+    ports:
+      - "127.0.0.1:${SERVER_PORT:-8085}:8080"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+
   mariadb:
     image: mariadb:11.4.13
     environment:
@@ -27,6 +49,37 @@ services:
       PMA_PORT: 3306
     ports:
       - "127.0.0.1:${PHPMYADMIN_PORT:-8086}:80"
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Set KEYCLOAK_ADMIN_PASSWORD in .env}
+      KC_HOSTNAME: http://localhost:${KEYCLOAK_PORT:-8087}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HEALTH_ENABLED: "true"
+      CARPOOL_BASE_URL: http://localhost:${SERVER_PORT:-8085}
+    ports:
+      - "127.0.0.1:${KEYCLOAK_PORT:-8087}:8080"
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - "exec 3<>/dev/tcp/127.0.0.1/9000; printf 'GET /health/ready HTTP/1.0\r\n\r\n' >&3; grep -q '200 OK' <&3"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+
+  mailpit:
+    image: axllent/mailpit:v1.27.4
+    ports:
+      - "127.0.0.1:${MAIL_PORT:-1025}:1025"
+      - "127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025"
 
 volumes:
   mariadb_data:
