@@ -1,0 +1,85 @@
+{
+    "realm": "carpool-dev",
+    "enabled": true,
+    "registrationAllowed": false,
+    "resetPasswordAllowed": false,
+    "sslRequired": "none",
+    "loginWithEmailAllowed": true,
+    "clients": [
+        {
+            "clientId": "carpool-web",
+            "name": "Carpool local development",
+            "enabled": true,
+            "protocol": "openid-connect",
+            "publicClient": false,
+            "secret": "carpool-local-development-only",
+            "standardFlowEnabled": true,
+            "directAccessGrantsEnabled": false,
+            "redirectUris": [
+                "${CARPOOL_BASE_URL}/login/oauth2/code/school"
+            ],
+            "webOrigins": [
+                "${CARPOOL_BASE_URL}"
+            ],
+            "attributes": {
+                "post.logout.redirect.uris": "${CARPOOL_BASE_URL}/*"
+            },
+            "defaultClientScopes": [
+                "web-origins",
+                "profile",
+                "email",
+                "roles"
+            ]
+        }
+    ],
+    "users": [
+        {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "username": "alex",
+            "firstName": "Alex",
+            "lastName": "Driver",
+            "email": "alex@example.test",
+            "emailVerified": true,
+            "enabled": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "CarpoolDev123!",
+                    "temporary": false
+                }
+            ]
+        },
+        {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "username": "sam",
+            "firstName": "Sam",
+            "lastName": "Passenger",
+            "email": "sam@example.test",
+            "emailVerified": true,
+            "enabled": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "CarpoolDev123!",
+                    "temporary": false
+                }
+            ]
+        },
+        {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "username": "lee",
+            "firstName": "Lee",
+            "lastName": "Passenger",
+            "email": "lee@example.test",
+            "emailVerified": true,
+            "enabled": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "CarpoolDev123!",
+                    "temporary": false
+                }
+            ]
+        }
+    ]
+}

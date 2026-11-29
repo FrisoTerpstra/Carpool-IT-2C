@@ -6,4 +6,4 @@ target/
 .vscode/
 *.iml
 .git/
-database/
+keycloak/

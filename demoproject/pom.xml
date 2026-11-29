@@ -8,10 +8,10 @@
 		<version>4.1.2</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.examproject</groupId>
-	<artifactId>demoproject</artifactId>
+	<groupId>com.nhlstenden</groupId>
+	<artifactId>carpool</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>demoproject</name>
+	<name>carpool</name>
 	<description/>
 	<url/>
 	<licenses>
@@ -73,6 +73,11 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>testcontainers-mariadb</artifactId>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
