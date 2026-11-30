@@ -30,6 +30,7 @@ Spring redirects to the local Keycloak realm. These fictional accounts are impor
 | alex | CarpoolDev123! | First staff member / driver |
 | sam | CarpoolDev123! | Second staff member / passenger |
 | lee | CarpoolDev123! | Another passenger |
+| jakub | CarpoolDev123! | No trips, for empty screens |
 
 All accounts have normal staff access; driving/passenger status belongs to each
 trip, not to these account types. Use separate private browser sessions to try
