@@ -2,16 +2,16 @@
 
 INSERT INTO users (id, microsoft_id, name, email) VALUES
     (1, '00000000-0000-4000-8000-000000000001',
-    'Daan Driver', 'driver@carpool.test'),
+    'Alex Driver', 'alex@example.test'),
 
     (2, '00000000-0000-4000-8000-000000000002',
-    'Pia Passenger', 'passenger1@carpool.test'),
+    'Sam Passenger', 'sam@example.test'),
 
     (3, '00000000-0000-4000-8000-000000000003',
-    'Piet Passenger', 'passenger2@carpool.test'),
+    'Lee Passenger', 'lee@example.test'),
 
     (4, '00000000-0000-4000-8000-000000000004',
-    'Nina New', 'newuser@carpool.test');
+    'Jakub Passenger', 'jakub@example.test');
 
 
 -- LOCATIONS
