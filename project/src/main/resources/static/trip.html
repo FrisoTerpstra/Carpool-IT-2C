@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Trip Details | Carpool</title>
+
+        <link rel="stylesheet" href="/css/trip.css">
+        <script type="module" src="/js/trips.js"></script>
+    </head>
+    <body>
+
+    <main>
+        <dialog id="trip-modal" aria-labelledby="trip-title">
+
+            <header class="modal-header">
+                <h1 id="trip-title">Trip Details</h1>
+
+                <button id="close-modal"
+                        class="close-button"
+                        type="button"
+                        aria-label="Close trip details">
+                    &times;
+                </button>
+            </header>
+
+            <p id="trip-message" role="status">
+                Loading trip...
+            </p>
+
+            <section id="trip-details" hidden>
+
+                <div class="route-summary">
+                    <h2 id="trip-route"></h2>
+                    <p id="departure-time"></p>
+                    <p id="driver-seats" hidden></p>
+                </div>
+
+                <p id="approval-message" class="helper-text">
+                    Requests require driver approval.
+                    A pending request does not reserve a seat.
+                </p>
+
+                <!-- Passenger management by Oleksii -->
+                <div id="booking-actions"></div>
+
+                <dl class="trip-information">
+
+                    <dt>Driver</dt>
+                    <dd id="driver-name"></dd>
+
+                    <dt>Meeting point</dt>
+                    <dd id="from-address"></dd>
+
+                    <dt>Destination</dt>
+                    <dd id="to-address"></dd>
+
+                    <dt id="seats-label">Seats left</dt>
+                    <dd id="free-seats"></dd>
+
+                </dl>
+
+                <p id="driver-message" hidden>
+                    You are driving
+                </p>
+
+                <!-- Trip management by Jakub -->
+                <div id="driver-actions"></div>
+
+            </section>
+
+            <footer class="modal-footer">
+                Press Esc to close
+            </footer>
+
+        </dialog>
+    </main>
+
+    </body>
+</html>
