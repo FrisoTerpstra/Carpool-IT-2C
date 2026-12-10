@@ -80,6 +80,11 @@ public class TripService
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only the driver can edit this trip");
         }
 
+        if (trip.getStatus() == TripStatus.CANCELLED)
+        {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Cancelled trip cannot be edited");
+        }
+
         if (departureTime != null)
         {
             trip.setDepartureTime(departureTime);
