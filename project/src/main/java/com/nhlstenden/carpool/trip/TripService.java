@@ -1,9 +1,7 @@
 package com.nhlstenden.carpool.trip;
 
 import com.nhlstenden.carpool.CarpoolUser;
-import com.nhlstenden.carpool.domain.EmissionFactor;
-import com.nhlstenden.carpool.domain.RouteDistance;
-import com.nhlstenden.carpool.domain.Trip;
+import com.nhlstenden.carpool.domain.*;
 import com.nhlstenden.carpool.repository.EmissionFactorRepository;
 import com.nhlstenden.carpool.repository.RouteDistanceRepository;
 import com.nhlstenden.carpool.repository.TripRepository;
@@ -99,6 +97,22 @@ public class TripService
             trip = this.tripRepository.findById(tripId)
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No trip found"));
         }
+
+        return this.tripMapper.toResponse(trip, trip.getDriver().getId(), null);
+    }
+
+    @Transactional
+    public TripResponse cancelTrip(Long tripId, CarpoolUser currentUser, CancellationReason reason)
+    {
+        Trip trip = this.tripRepository.findById(tripId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No trip found"));
+
+        if (!trip.getDriver().getId().equals(currentUser.getId()))
+        {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only the driver can cancel this trip");
+        }
+
+        trip.setStatus(TripStatus.CANCELLED);
 
         return this.tripMapper.toResponse(trip, trip.getDriver().getId(), null);
     }
