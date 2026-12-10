@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -68,6 +69,38 @@ public class TripService
         this.tripRepository.saveAll(trips);
 
         return convertTrips(trips, driver);
+    }
+
+    @Transactional
+    public TripResponse updateTrip(Long tripId, LocalDateTime departureTime, Integer totalSeats, CarpoolUser currentUser)
+    {
+        Trip trip = this.tripRepository.findById(tripId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No trip found"));
+
+        if (!trip.getDriver().getId().equals(currentUser.getId()))
+        {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only the driver can edit this trip");
+        }
+
+        if (departureTime != null)
+        {
+            trip.setDepartureTime(departureTime);
+        }
+
+        if (totalSeats != null)
+        {
+            int changedRows = this.tripRepository.updateSeats(tripId, totalSeats);
+
+            if (changedRows == 0)
+            {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "More seats are taken than the new total");
+            }
+
+            trip = this.tripRepository.findById(tripId)
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No trip found"));
+        }
+
+        return this.tripMapper.toResponse(trip, trip.getDriver().getId(), null);
     }
 
     private ResponseStatusException badRequest(String message)

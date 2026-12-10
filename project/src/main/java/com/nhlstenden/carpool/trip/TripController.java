@@ -7,11 +7,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -35,5 +33,17 @@ public class TripController
     {
         CarpoolUser driver = this.carpoolUserService.synchronizeUser(signedInUser);
         return ResponseEntity.status(HttpStatus.CREATED).body(this.tripService.offerTrip(tripRequest, driver));
+    }
+
+    @PatchMapping("/trips/{id}")
+    public ResponseEntity<TripResponse> updateTrip(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateTripRequest updateTripRequest,
+            @AuthenticationPrincipal OidcUser signedInUser
+            )
+    {
+        CarpoolUser driver = this.carpoolUserService.synchronizeUser(signedInUser);
+        return ResponseEntity.ok().body(this.tripService.updateTrip(id, updateTripRequest.departureTime(),
+                updateTripRequest.totalSeats(), driver));
     }
 }
