@@ -1,4 +1,4 @@
-package com.nhlstenden.carpool.tripoffer;
+package com.nhlstenden.carpool.trip;
 
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.Min;

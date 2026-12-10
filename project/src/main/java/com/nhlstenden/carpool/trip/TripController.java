@@ -1,8 +1,7 @@
-package com.nhlstenden.carpool.tripoffer;
+package com.nhlstenden.carpool.trip;
 
 import com.nhlstenden.carpool.CarpoolUser;
 import com.nhlstenden.carpool.CarpoolUserService;
-import com.nhlstenden.carpool.domain.Trip;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +28,7 @@ public class TripController
     }
 
     @PostMapping("/trips")
-    public ResponseEntity<List<Trip>> offerTrip(
+    public ResponseEntity<List<TripResponse>> offerTrip(
             @Valid @RequestBody TripRequest tripRequest,
             @AuthenticationPrincipal OidcUser signedInUser
     )

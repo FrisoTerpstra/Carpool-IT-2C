@@ -1,4 +1,4 @@
-package com.nhlstenden.carpool.tripoffer;
+package com.nhlstenden.carpool.trip;
 
 import com.nhlstenden.carpool.CarpoolUser;
 import com.nhlstenden.carpool.domain.EmissionFactor;
@@ -21,16 +21,21 @@ public class TripService
     private final RouteDistanceRepository routeDistanceRepository;
     private final EmissionFactorRepository emissionFactorRepository;
     private final TripRepository tripRepository;
+    private final TripMapper tripMapper;
 
-    public TripService(RouteDistanceRepository routeDistanceRepository, EmissionFactorRepository emissionFactorRepository, TripRepository tripRepository)
+    public TripService(RouteDistanceRepository routeDistanceRepository,
+                       EmissionFactorRepository emissionFactorRepository,
+                       TripRepository tripRepository,
+                       TripMapper tripMapper)
     {
         this.routeDistanceRepository = routeDistanceRepository;
         this.emissionFactorRepository = emissionFactorRepository;
         this.tripRepository = tripRepository;
+        this.tripMapper = tripMapper;
     }
 
     @Transactional
-    public List<Trip> offerTrip(TripRequest tripRequest, CarpoolUser driver)
+    public List<TripResponse> offerTrip(TripRequest tripRequest, CarpoolUser driver)
     {
         List<Trip> trips = new ArrayList<>();
 
@@ -60,11 +65,28 @@ public class TripService
             trips.add(new Trip(driver, returnRouteDistance, emissionFactor, tripRequest.returnTime(), tripRequest.returnSeats()));
         }
 
-        return this.tripRepository.saveAll(trips);
+        this.tripRepository.saveAll(trips);
+
+        return convertTrips(trips, driver);
     }
 
     private ResponseStatusException badRequest(String message)
     {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
+    }
+
+    private List<TripResponse> convertTrips(List<Trip> trips, CarpoolUser driver)
+    {
+        List<TripResponse> tripResponses = new ArrayList<>();
+
+        for (Trip trip : trips)
+        {
+            tripResponses.add(this.tripMapper.toResponse(
+                    trip,
+                    driver.getId(),
+                    null));
+        }
+
+        return tripResponses;
     }
 }
