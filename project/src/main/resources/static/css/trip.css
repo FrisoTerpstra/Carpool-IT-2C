@@ -1,0 +1,199 @@
+[hidden]
+{
+    display: none !important;
+}
+
+:root
+{
+    --primary: #005BAA;
+    --secondary: #0BB4BF;
+    --heading: #192D87;
+    --background: #FFFFFF;
+    --summary: #F0F0F0;
+    --border: #D6D6D6;
+    --text: #262626;
+}
+
+*
+{
+    box-sizing: border-box;
+}
+
+body
+{
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background-color: var(--background);
+}
+
+/* Modal */
+
+#trip-modal
+{
+    width: calc(100% - 32px);
+    max-width: 560px;
+    max-height: 90dvh;
+
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    background-color: var(--background);
+    overflow-y: auto;
+}
+
+#trip-modal::backdrop
+{
+    background-color: rgba(0, 0, 0, 0.35);
+}
+
+/* Header */
+
+.modal-header
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 32px;
+}
+
+.modal-header h1
+{
+    margin: 0;
+    font-size: 24px;
+    color: var(--heading);
+}
+
+.close-button
+{
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background-color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.close-button:hover
+{
+    background-color: var(--summary);
+}
+
+/* Route summary */
+
+.route-summary
+{
+    padding: 16px;
+    margin-bottom: 20px;
+    background-color: var(--summary);
+}
+
+.route-summary h2
+{
+    margin: 0 0 10px;
+    font-size: 21px;
+}
+
+.route-summary p
+{
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+/* Trip information */
+
+.trip-information
+{
+    margin: 20px 0;
+}
+
+.trip-information dt
+{
+    margin-top: 18px;
+    font-size: 12px;
+    color: #555555;
+}
+
+.trip-information dd
+{
+    margin: 6px 0 0;
+    font-size: 15px;
+}
+
+.helper-text
+{
+    font-size: 12px;
+    line-height: 1.5;
+    color: #555555;
+}
+
+#driver-message
+{
+    margin-top: 24px;
+    font-weight: bold;
+}
+
+/* Integration containers */
+
+#booking-actions,
+#driver-actions
+{
+    margin: 16px 0;
+}
+
+#booking-actions:empty,
+#driver-actions:empty
+{
+    display: none;
+}
+
+/* Footer */
+
+.modal-footer
+{
+    position: sticky;
+    bottom: 0;
+
+    padding-top: 12px;
+    background-color: var(--background);
+
+    font-size: 11px;
+    color: #666666;
+}
+
+button:focus-visible
+{
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 480px)
+{
+    #trip-modal
+    {
+        width: calc(100% - 20px);
+        padding: 16px;
+    }
+
+    .modal-header
+    {
+        margin-bottom: 24px;
+    }
+
+    .modal-header h1
+    {
+        font-size: 20px;
+    }
+
+    .route-summary h2
+    {
+        font-size: 18px;
+    }
+}
