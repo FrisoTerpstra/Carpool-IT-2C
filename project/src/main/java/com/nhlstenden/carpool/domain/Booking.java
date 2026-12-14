@@ -12,6 +12,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.Generated;
+import org.hibernate.generator.EventType;
 
 import java.time.LocalDateTime;
 
@@ -35,8 +37,10 @@ public class Booking {
     @Column(name = "status", nullable = false, length = 20)
     private BookingStatus status;
 
+    @Generated(event = EventType.INSERT)
     @Column(name = "requested_at",
             nullable = false,
+            insertable = false,
             updatable = false)
     private LocalDateTime requestedAt;
 
@@ -47,11 +51,11 @@ public class Booking {
         // Required by JPA
     }
 
-    public Booking(CarpoolUser passenger, Trip trip) {
+    public Booking(CarpoolUser passenger, Trip trip)
+    {
         this.passenger = passenger;
         this.trip = trip;
         this.status = BookingStatus.PENDING;
-        this.requestedAt = LocalDateTime.now();
     }
 
     public Long getId() {
