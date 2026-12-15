@@ -2,7 +2,11 @@ package com.nhlstenden.carpool;
 
 import java.util.Optional;
 
+import com.nhlstenden.carpool.repository.CarpoolUserRepository;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.oauth2.core.OAuth2Error;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
@@ -20,6 +24,23 @@ public class CarpoolUserService
     {
         this.userRepository = userRepository;
         this.allowedIssuer = allowedIssuer;
+    }
+
+    @Transactional
+    public CarpoolUser getCurrentUser()
+    {
+        // Spring keeps the authenticated identity for the current request here.
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null || !authentication.isAuthenticated()
+                || !(authentication.getPrincipal() instanceof OidcUser))
+        {
+            throw new AuthenticationCredentialsNotFoundException("Sign in with your school account first");
+        }
+
+        OidcUser signedInUser = (OidcUser) authentication.getPrincipal();
+        // Reuse the issuer check and database lookup; never take a user ID from the browser.
+        return this.synchronizeUser(signedInUser);
     }
 
     @Transactional

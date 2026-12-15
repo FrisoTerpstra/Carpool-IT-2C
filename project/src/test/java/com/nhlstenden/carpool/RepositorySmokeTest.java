@@ -1,11 +1,6 @@
 package com.nhlstenden.carpool;
 
-import com.nhlstenden.carpool.repository.BookingRepository;
-import com.nhlstenden.carpool.repository.EmissionFactorRepository;
-import com.nhlstenden.carpool.repository.LocationRepository;
-import com.nhlstenden.carpool.repository.NotificationRepository;
-import com.nhlstenden.carpool.repository.RouteDistanceRepository;
-import com.nhlstenden.carpool.repository.TripRepository;
+import com.nhlstenden.carpool.repository.*;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
